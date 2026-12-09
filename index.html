@@ -134,7 +134,35 @@ function ask() {
   }
 
   const text = q.toLowerCase();
-  const isKz = /[әіңғүұқөһ]/i.test(q);
+  
+  // Проверка математического примера
+  const math = text.match(
+    /^\s*(-?\d+(?:[.,]\d+)?)\s*([+\-*/×÷])\s*(-?\d+(?:[.,]\d+)?)\s*\??\s*$/
+  );
+
+  if (math) {
+    const x = Number(math[1].replace(",", "."));
+    const y = Number(math[3].replace(",", "."));
+    const op = math[2];
+
+    let result;
+
+    if (op === "+") result = x + y;
+    if (op === "-") result = x - y;
+    if (op === "*" || op === "×") result = x * y;
+
+    if (op === "/" || op === "÷") {
+      if (y === 0) {
+        a.textContent = "На ноль делить нельзя!";
+        return;
+      }
+      result = x / y;
+    }
+
+    a.textContent = `Решение: ${x} ${op} ${y}\nОтвет: ${result}`;
+    return;
+  }
+const isKz = /[әіңғүұқөһ]/i.test(q);
 
   const found = demo.find(item =>
     item.keys.some(key => text.includes(key))
