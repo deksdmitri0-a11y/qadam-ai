@@ -134,7 +134,42 @@ function ask() {
   }
 
   const text = q.toLowerCase();
-  
+ // Решение простых уравнений ax + b = c
+const equation = text.match(
+  /^(-?\d+(?:[.,]\d+)?)\s*x\s*([+-])\s*(\d+(?:[.,]\d+)?)\s*=\s*(-?\d+(?:[.,]\d+)?)$/
+);
+
+if (equation) {
+  const a1 = Number(equation[1].replace(",", "."));
+  const sign = equation[2];
+  const b = Number(equation[3].replace(",", "."));
+  const c = Number(equation[4].replace(",", "."));
+
+  if (a1 === 0) {
+    a.textContent = "Коэффициент при x не должен быть равен нулю.";
+    return;
+  }
+
+  const signedB = sign === "+" ? b : -b;
+  const x = (c - signedB) / a1;
+
+  a.textContent = `🧠 Решение уравнения
+
+${a1}x ${sign} ${b} = ${c}
+
+Шаг 1. Переносим число в правую часть.
+${a1}x = ${c} ${sign === "+" ? "-" : "+"} ${b}
+
+Шаг 2. Вычисляем.
+${a1}x = ${c - signedB}
+
+Шаг 3. Делим на ${a1}.
+x = ${x}
+
+✅ Ответ: x = ${x}`;
+
+  return;
+} 
   // Проверка математического примера
   const math = text.match(
     /^\s*(-?\d+(?:[.,]\d+)?)\s*([+\-*/×÷])\s*(-?\d+(?:[.,]\d+)?)\s*\??\s*$/
