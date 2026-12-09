@@ -1,137 +1,105 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Қадам AI — Білім көмекшісі</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Қадам AI — Білім платформасы</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#0b1020;
- color:white;
- min-height:100vh;
- display:flex;
- justify-content:center;
- padding:30px 15px;
-}
-.app{width:100%;max-width:760px}
-header{text-align:center;margin:45px 0}
-.logo{font-size:46px;font-weight:bold;color:#65a7ff}
-header p{color:#aab7d0}
-.chat{
- background:#151f35;
- border:1px solid #293957;
- border-radius:18px;
- padding:20px;
-}
-#messages{
- height:350px;
- overflow-y:auto;
- display:flex;
- flex-direction:column;
- gap:12px;
-}
-.message{
- padding:13px 16px;
- border-radius:14px;
- max-width:90%;
- line-height:1.5;
- white-space:pre-wrap;
-}
-.bot{background:#253550;align-self:flex-start}
-.user{background:#2869cf;align-self:flex-end}
-textarea{
- width:100%;
- height:90px;
- margin-top:15px;
- padding:15px;
- border-radius:12px;
- border:1px solid #40516d;
- background:#0c1528;
- color:white;
- font-size:16px;
- resize:vertical;
-}
-button{
- width:100%;
- padding:15px;
- margin-top:12px;
- border:0;
- border-radius:12px;
- background:#3985ff;
- color:white;
- font-size:17px;
- cursor:pointer;
-}
-button:disabled{opacity:.5}
-footer{text-align:center;color:#8291a9;margin-top:20px}
+body{margin:0;background:#090f20;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26334b}
+.logo{font-size:27px;font-weight:bold;color:#65a7ff}
+nav a{color:#b9c7df;margin-left:20px;text-decoration:none}
+main{max-width:1100px;margin:auto;padding:35px 20px}
+.hero{text-align:center;padding:35px 0}
+.hero h1{font-size:48px;margin-bottom:10px}
+.hero h1 span{color:#65a7ff}
+.hero p{color:#aab7d0}
+.badge{color:#82e6ba;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#151f35;border:1px solid #2a3b59;border-radius:17px;padding:22px}
+.card h3{margin-top:0;color:#8bbaff}
+button{background:#347df0;color:white;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;font-size:15px}
+button:hover{background:#5594ff}
+textarea{width:100%;height:90px;background:#0b1529;color:white;border:1px solid #40516d;border-radius:10px;padding:13px;margin:12px 0}
+input{background:#0b1529;color:white;border:1px solid #40516d;border-radius:8px;padding:10px}
+#answer{white-space:pre-wrap;line-height:1.6;margin-top:15px;color:#d5e3fa}
+.section{margin-top:35px}
+.hidden{display:none}
+.question{margin:15px 0;padding:14px;background:#101b30;border-radius:10px}
+footer{text-align:center;color:#71829f;padding:35px}
 </style>
 </head>
 <body>
-<div class="app">
 <header>
- <div class="logo">Қадам AI</div>
- <p>Сенің ақылды білім көмекшің!</p>
+<div class="logo">Қадам AI</div>
+<nav><a href="#chat">Чат</a><a href="#quiz">Тест</a><a href="#about">О проекте</a></nav>
 </header>
+<main>
+<section class="hero">
+<div class="badge">● DEMO VERSION 2026</div>
+<h1>Твой путь к <span>знаниям</span></h1>
+<p>Қадам AI — интеллектуальный образовательный помощник.</p>
+<button onclick="document.getElementById('chat').scrollIntoView({behavior:'smooth'})">Начать обучение</button>
+</section>
 
-<div class="chat">
- <div id="messages">
-  <div class="message bot">
-   Сәлем! Мен Қадам AI. Оқу туралы сұрағыңды қой!
-  </div>
- </div>
+<section class="grid">
+<div class="card"><h3>📚 Учебный помощник</h3><p>Помощь в изучении школьных предметов.</p></div>
+<div class="card"><h3>🧠 Проверка знаний</h3><p>Проверяй себя с помощью тестов.</p></div>
+<div class="card"><h3>🌐 Два языка</h3><p>Казахский и русский интерфейс.</p></div>
+</section>
 
- <textarea id="question" placeholder="Сұрағыңды жаз..."></textarea>
- <button id="send" onclick="sendMessage()">Сұрақ қою</button>
-</div>
+<section class="section card" id="chat">
+<h2>🤖 Чат Қадам AI</h2>
+<p>Задай учебный вопрос нашему демонстрационному помощнику.</p>
+<textarea id="question" placeholder="Напиши свой вопрос..."></textarea>
+<button onclick="ask()">Сұрақ қою</button>
+<div id="answer"></div>
+</section>
 
-<footer>Қадам AI © 2026</footer>
-</div>
+<section class="section card" id="quiz">
+<h2>📝 Мини-тест</h2>
+<p>Проверь свои знания!</p>
+<div id="questions"></div>
+<button onclick="checkQuiz()">Проверить ответы</button>
+<div id="result"></div>
+</section>
+
+<section class="section card" id="about">
+<h2>О проекте Қадам AI</h2>
+<p>Қадам AI — образовательная платформа, созданная для помощи ученикам в обучении, развитии и проверке знаний.</p>
+<p>Наша цель — сделать образование доступнее и понятнее с помощью искусственного интеллекта.</p>
+</section>
+</main>
+<footer>Қадам AI © 2026 | Білім — болашаққа қадам</footer>
 
 <script>
-async function sendMessage(){
- const input=document.getElementById("question");
- const button=document.getElementById("send");
- const messages=document.getElementById("messages");
- const message=input.value.trim();
-
- if(!message)return;
-
- const user=document.createElement("div");
- user.className="message user";
- user.textContent=message;
- messages.appendChild(user);
-
- input.value="";
- button.disabled=true;
- button.textContent="Жауап дайындалуда...";
-
- const loading=document.createElement("div");
- loading.className="message bot";
- loading.textContent="Қадам AI ойланып жатыр...";
- messages.appendChild(loading);
- messages.scrollTop=messages.scrollHeight;
-
- try{
-  const response=await fetch("/api/chat",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message})
-  });
-
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||"Қате");
-
-  loading.textContent=data.answer||"Жауап алынбады.";
- }catch(error){
-  loading.textContent="Қате: "+error.message;
- }
-
- button.disabled=false;
- button.textContent="Сұрақ қою";
- messages.scrollTop=messages.scrollHeight;
+const demo=[
+{keys:["сәлем","привет"],ru:"Привет! Я Қадам AI — твой демонстрационный образовательный помощник. Чем могу помочь?",kz:"Сәлем! Мен Қадам AI — сенің білім көмекшіңмін. Қандай көмек керек?"},
+{keys:["физика"],ru:"Физика изучает природу, движение, энергию и взаимодействие тел. Например, скорость показывает, какой путь тело проходит за единицу времени.",kz:"Физика табиғатты, қозғалысты, энергияны және денелердің өзара әрекетін зерттейді."},
+{keys:["математика","2+2","сколько будет"],ru:"Математика изучает числа, величины, формы и закономерности. Например, 2 + 2 = 4.",kz:"Математика сандарды, шамаларды, пішіндерді және заңдылықтарды зерттейді."},
+{keys:["история","тарих"],ru:"История изучает прошлое человечества, важные события, государства и культуру.",kz:"Тарих адамзаттың өткенін, маңызды оқиғаларды, мемлекеттер мен мәдениетті зерттейді."},
+{keys:["кто ты","сен кімсің"],ru:"Я Қадам AI — демонстрационный образовательный помощник. Моя задача — помогать ученикам получать знания.",kz:"Мен Қадам AI — білім алушыларға көмектесуге арналған демонстрациялық көмекшімін."}
+];
+function ask(){
+let q=document.getElementById("question").value.trim().toLowerCase();
+let a=document.getElementById("answer");
+if(!q){a.textContent="Сначала напиши вопрос.";return;}
+let item=demo.find(x=>x.keys.some(k=>q.includes(k)));
+let kz=/[әіңғүұқөһ]/i.test(q);
+a.textContent=(kz?(item?.kz||"Бұл демонстрациялық режим. Қазір мен сәлемдесу, математика, физика және тарих тақырыптары бойынша жауап бере аламын."): (item?.ru||"Это демонстрационный режим Қадам AI. Сейчас я могу показать ответы на вопросы по математике, физике, истории и приветствия."));
+}
+const qs=[
+{q:"Сколько будет 5 × 6?",a:["11","30","56"],correct:1},
+{q:"Как называется наука о природе?",a:["Физика","История","Литература"],correct:0},
+{q:"Қазақстанның астанасы қай қала?",a:["Алматы","Астана","Шымкент"],correct:1}
+];
+document.getElementById("questions").innerHTML=qs.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b><br>${q.a.map((v,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${v}</label><br>`).join("")}</div>`).join("");
+function checkQuiz(){
+let score=0;
+qs.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`);if(v&&Number(v.value)===q.correct)score++;});
+document.getElementById("result").textContent=`Твой результат: ${score} из ${qs.length}.`;
 }
 </script>
 </body>
