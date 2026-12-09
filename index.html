@@ -1,55 +1,138 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Қадам AI</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0b1020;
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-    }
-    .container {
-      width: 90%;
-      max-width: 700px;
-      text-align: center;
-    }
-    h1 { font-size: 48px; color: #65a7ff; }
-    p { color: #cbd5e1; }
-    textarea {
-      width: 100%;
-      height: 120px;
-      padding: 15px;
-      box-sizing: border-box;
-      border-radius: 12px;
-      margin-top: 20px;
-      font-size: 16px;
-    }
-    button {
-      margin-top: 15px;
-      padding: 14px 30px;
-      border: 0;
-      border-radius: 10px;
-      background: #3985ff;
-      color: white;
-      font-size: 17px;
-      cursor: pointer;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Қадам AI — Білім көмекшісі</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:white;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ padding:30px 15px;
+}
+.app{width:100%;max-width:760px}
+header{text-align:center;margin:45px 0}
+.logo{font-size:46px;font-weight:bold;color:#65a7ff}
+header p{color:#aab7d0}
+.chat{
+ background:#151f35;
+ border:1px solid #293957;
+ border-radius:18px;
+ padding:20px;
+}
+#messages{
+ height:350px;
+ overflow-y:auto;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+.message{
+ padding:13px 16px;
+ border-radius:14px;
+ max-width:90%;
+ line-height:1.5;
+ white-space:pre-wrap;
+}
+.bot{background:#253550;align-self:flex-start}
+.user{background:#2869cf;align-self:flex-end}
+textarea{
+ width:100%;
+ height:90px;
+ margin-top:15px;
+ padding:15px;
+ border-radius:12px;
+ border:1px solid #40516d;
+ background:#0c1528;
+ color:white;
+ font-size:16px;
+ resize:vertical;
+}
+button{
+ width:100%;
+ padding:15px;
+ margin-top:12px;
+ border:0;
+ border-radius:12px;
+ background:#3985ff;
+ color:white;
+ font-size:17px;
+ cursor:pointer;
+}
+button:disabled{opacity:.5}
+footer{text-align:center;color:#8291a9;margin-top:20px}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>Қадам AI</h1>
-    <p>Сенің ақылды білім көмекшің!</p>
-    <textarea placeholder="Сұрағыңды жаз..."></textarea>
-    <br>
-    <button>Сұрақ қою</button>
+<div class="app">
+<header>
+ <div class="logo">Қадам AI</div>
+ <p>Сенің ақылды білім көмекшің!</p>
+</header>
+
+<div class="chat">
+ <div id="messages">
+  <div class="message bot">
+   Сәлем! Мен Қадам AI. Оқу туралы сұрағыңды қой!
   </div>
+ </div>
+
+ <textarea id="question" placeholder="Сұрағыңды жаз..."></textarea>
+ <button id="send" onclick="sendMessage()">Сұрақ қою</button>
+</div>
+
+<footer>Қадам AI © 2026</footer>
+</div>
+
+<script>
+async function sendMessage(){
+ const input=document.getElementById("question");
+ const button=document.getElementById("send");
+ const messages=document.getElementById("messages");
+ const message=input.value.trim();
+
+ if(!message)return;
+
+ const user=document.createElement("div");
+ user.className="message user";
+ user.textContent=message;
+ messages.appendChild(user);
+
+ input.value="";
+ button.disabled=true;
+ button.textContent="Жауап дайындалуда...";
+
+ const loading=document.createElement("div");
+ loading.className="message bot";
+ loading.textContent="Қадам AI ойланып жатыр...";
+ messages.appendChild(loading);
+ messages.scrollTop=messages.scrollHeight;
+
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message})
+  });
+
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"Қате");
+
+  loading.textContent=data.answer||"Жауап алынбады.";
+ }catch(error){
+  loading.textContent="Қате: "+error.message;
+ }
+
+ button.disabled=false;
+ button.textContent="Сұрақ қою";
+ messages.scrollTop=messages.scrollHeight;
+}
+</script>
 </body>
 </html>
