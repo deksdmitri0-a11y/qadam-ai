@@ -3,205 +3,411 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Қадам AI — Білім платформасы</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090f20;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26334b}
-.logo{font-size:27px;font-weight:bold;color:#65a7ff}
-nav a{color:#b9c7df;margin-left:20px;text-decoration:none}
-main{max-width:1100px;margin:auto;padding:35px 20px}
-.hero{text-align:center;padding:35px 0}
-.hero h1{font-size:48px;margin-bottom:10px}
-.hero h1 span{color:#65a7ff}
-.hero p{color:#aab7d0}
-.badge{color:#82e6ba;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#151f35;border:1px solid #2a3b59;border-radius:17px;padding:22px}
-.card h3{margin-top:0;color:#8bbaff}
-button{background:#347df0;color:white;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;font-size:15px}
-button:hover{background:#5594ff}
-textarea{width:100%;height:90px;background:#0b1529;color:white;border:1px solid #40516d;border-radius:10px;padding:13px;margin:12px 0}
-input{background:#0b1529;color:white;border:1px solid #40516d;border-radius:8px;padding:10px}
-#answer{white-space:pre-wrap;line-height:1.6;margin-top:15px;color:#d5e3fa}
-.section{margin-top:35px}
-.hidden{display:none}
-.question{margin:15px 0;padding:14px;background:#101b30;border-radius:10px}
-footer{text-align:center;color:#71829f;padding:35px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090f20;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #26334b;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: #65a7ff;
+}
+
+nav a {
+  color: #b9c7df;
+  margin-left: 15px;
+  text-decoration: none;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 0;
+}
+
+.hero h1 {
+  font-size: 46px;
+}
+
+.hero h1 span {
+  color: #65a7ff;
+}
+
+.hero p {
+  color: #aab7d0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #151f35;
+  border: 1px solid #2a3b59;
+  border-radius: 17px;
+  padding: 22px;
+  margin-top: 18px;
+}
+
+.card h3 {
+  color: #8bbaff;
+}
+
+button {
+  background: #347df0;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+button:hover {
+  background: #5594ff;
+}
+
+textarea {
+  width: 100%;
+  height: 100px;
+  background: #0b1529;
+  color: white;
+  border: 1px solid #40516d;
+  border-radius: 10px;
+  padding: 13px;
+  margin: 12px 0;
+  resize: vertical;
+}
+
+#answer {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  margin-top: 15px;
+  color: #d5e3fa;
+}
+
+.status {
+  color: #82e6ba;
+  font-size: 13px;
+}
+
+.question {
+  margin: 15px 0;
+  padding: 14px;
+  background: #101b30;
+  border-radius: 10px;
+}
+
+.question label {
+  display: block;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: #71829f;
+  padding: 35px;
+}
+
+@media(max-width:600px) {
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  header {
+    padding: 15px;
+  }
+
+  nav a {
+    margin-left: 7px;
+    font-size: 13px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">Қадам AI</div>
-<nav><a href="#chat">Чат</a><a href="#quiz">Тест</a><a href="#about">О проекте</a></nav>
+  <div class="logo">Қадам AI</div>
+  <nav>
+    <a href="#chat">Чат</a>
+    <a href="#quiz">Тест</a>
+    <a href="#about">О проекте</a>
+  </nav>
 </header>
+
 <main>
+
 <section class="hero">
-<div class="badge">● DEMO VERSION 2026</div>
-<h1>Твой путь к <span>знаниям</span></h1>
-<p>Қадам AI — интеллектуальный образовательный помощник.</p>
-<button onclick="document.getElementById('chat').scrollIntoView({behavior:'smooth'})">Начать обучение</button>
+  <div class="status">● AI EDUCATION PLATFORM</div>
+  <h1>Твой путь к <span>знаниям</span></h1>
+  <p>Қадам AI — интеллектуальный образовательный помощник.</p>
+  <button onclick="document.getElementById('chat').scrollIntoView({behavior:'smooth'})">
+    Начать обучение
+  </button>
 </section>
 
 <section class="grid">
-<div class="card"><h3>📚 Учебный помощник</h3><p>Помощь в изучении школьных предметов.</p></div>
-<div class="card"><h3>🧠 Проверка знаний</h3><p>Проверяй себя с помощью тестов.</p></div>
-<div class="card"><h3>🌐 Два языка</h3><p>Казахский и русский интерфейс.</p></div>
+
+  <div class="card">
+    <h3>📚 Учебный помощник</h3>
+    <p>Объяснение школьных предметов и учебных тем.</p>
+  </div>
+
+  <div class="card">
+    <h3>🧠 Искусственный интеллект</h3>
+    <p>Ответы на вопросы с помощью OpenAI.</p>
+  </div>
+
+  <div class="card">
+    <h3>🌐 Два языка</h3>
+    <p>Поддержка русского и казахского языков.</p>
+  </div>
+
+  <div class="card">
+    <h3>📝 Проверка знаний</h3>
+    <p>Тесты для самостоятельного обучения.</p>
+  </div>
+
 </section>
 
-<section class="section card" id="chat">
-<h2>🤖 Чат Қадам AI</h2>
-<p>Задай учебный вопрос нашему демонстрационному помощнику.</p>
-<textarea id="question" placeholder="Напиши свой вопрос..."></textarea>
-<button onclick="ask()">Сұрақ қою</button>
-<div id="answer"></div>
+<section class="card" id="chat">
+
+  <h2>🤖 Чат Қадам AI</h2>
+
+  <div class="status" id="mode">
+    ● Образовательный помощник готов
+  </div>
+
+  <p>Задай любой учебный вопрос.</p>
+
+  <textarea
+    id="question"
+    placeholder="Напиши свой вопрос..."
+  ></textarea>
+
+  <button onclick="ask()">Отправить вопрос</button>
+  <button onclick="clearChat()">Очистить</button>
+
+  <div id="answer"></div>
+
 </section>
 
-<section class="section card" id="quiz">
-<h2>📝 Мини-тест</h2>
-<p>Проверь свои знания!</p>
-<div id="questions"></div>
-<button onclick="checkQuiz()">Проверить ответы</button>
-<div id="result"></div>
+<section class="card">
+
+  <h2>📚 Предметы</h2>
+
+  <div class="grid">
+    <button onclick="askPreset('Объясни математику')">Математика</button>
+    <button onclick="askPreset('Объясни физику')">Физика</button>
+    <button onclick="askPreset('Объясни биологию')">Биология</button>
+    <button onclick="askPreset('Объясни историю Казахстана')">История</button>
+    <button onclick="askPreset('Объясни географию')">География</button>
+    <button onclick="askPreset('Объясни информатику')">Информатика</button>
+    <button onclick="askPreset('Объясни химию')">Химия</button>
+  </div>
+
 </section>
 
-<section class="section card" id="about">
-<h2>О проекте Қадам AI</h2>
-<p>Қадам AI — образовательная платформа, созданная для помощи ученикам в обучении, развитии и проверке знаний.</p>
-<p>Наша цель — сделать образование доступнее и понятнее с помощью искусственного интеллекта.</p>
+<section class="card" id="quiz">
+
+  <h2>📝 Мини-тест</h2>
+  <p>Проверь свои знания!</p>
+
+  <div id="questions"></div>
+
+  <button onclick="checkQuiz()">Проверить ответы</button>
+
+  <div id="result"></div>
+
 </section>
+
+<section class="card" id="about">
+
+  <h2>О проекте Қадам AI</h2>
+
+  <p>
+    Қадам AI — образовательная платформа,
+    созданная для помощи ученикам в обучении,
+    развитии и проверке знаний.
+  </p>
+
+  <p>
+    Наша цель — сделать образование доступнее
+    и понятнее с помощью искусственного интеллекта.
+  </p>
+
+</section>
+
 </main>
-<footer>Қадам AI © 2026 | Білім — болашаққа қадам</footer>
+
+<footer>
+  Қадам AI © 2026 | Білім — болашаққа қадам
+</footer>
 
 <script>
 
-const demo = [
+// ===================================
+// БАЗА ГОТОВЫХ ВОПРОСОВ И ОТВЕТОВ
+// ===================================
+
+const knowledge = [
+
 {
-keys:["сәлем","привет","здравствуй"],
-ru:"Привет! Я Қадам AI. Я помогу тебе разобраться в школьных предметах и получить новые знания!",
-kz:"Сәлем! Мен Қадам AI. Мен саған мектеп пәндерін түсінуге және жаңа білім алуға көмектесемін!"
+keys:["привет","здравствуй","сәлем","салем"],
+ru:"Привет! Я Қадам AI. Я помогу тебе изучать школьные предметы, решать задачи и получать новые знания!",
+kz:"Сәлем! Мен Қадам AI. Мен саған мектеп пәндерін оқуға және жаңа білім алуға көмектесемін!"
 },
+
+{
+keys:["биология"],
+ru:"Биология — наука о живых организмах. Она изучает растения, животных, человека, клетки и процессы жизни.",
+kz:"Биология — тірі ағзалар туралы ғылым. Ол өсімдіктерді, жануарларды, адамды, жасушаларды зерттейді."
+},
+
 {
 keys:["физика"],
-ru:"Физика — наука о природе. Она изучает движение, энергию, свет, звук и взаимодействие тел.",
-kz:"Физика — табиғат туралы ғылым. Ол қозғалысты, энергияны, жарықты, дыбысты және денелердің өзара әрекетін зерттейді."
+ru:"Физика — наука о природе. Она изучает движение, энергию, свет, звук, электричество и взаимодействие тел.",
+kz:"Физика — табиғат туралы ғылым. Ол қозғалысты, энергияны, жарықты, дыбысты және электр құбылыстарын зерттейді."
 },
+
 {
-keys:["математика","математика дегеніміз"],
-ru:"Математика — наука о числах, величинах, формах и закономерностях. Она помогает решать задачи и логически мыслить.",
+keys:["математика"],
+ru:"Математика — наука о числах, величинах, формах и закономерностях. Она помогает развивать логическое мышление и решать задачи.",
 kz:"Математика — сандарды, шамаларды, пішіндерді және заңдылықтарды зерттейтін ғылым."
 },
-{
-keys:["биология","биология деген"],
-ru:"Биология — наука о живых организмах. Она изучает растения, животных, человека и клетки.",
-kz:"Биология — тірі ағзалар туралы ғылым. Ол өсімдіктерді, жануарларды, адамды және жасушаларды зерттейді."
-},
-{
-keys:["география","география деген"],
-ru:"География изучает Землю, материки, океаны, климат, природные ресурсы и население.",
-kz:"География Жерді, материктерді, мұхиттарды, климатты, табиғи ресурстарды және халықты зерттейді."
-},
+
 {
 keys:["история","тарих"],
 ru:"История — наука о прошлом человечества. Она изучает события, государства, культуру и развитие общества.",
-kz:"Тарих — адамзаттың өткенін зерттейтін ғылым. Ол оқиғаларды, мемлекеттерді, мәдениетті және қоғамның дамуын қарастырады."
+kz:"Тарих — адамзаттың өткенін зерттейтін ғылым. Ол тарихи оқиғаларды, мемлекеттерді және мәдениетті зерттейді."
 },
+
 {
-keys:["информатика","информация"],
+keys:["география"],
+ru:"География изучает Землю, материки, океаны, климат, природные ресурсы и население.",
+kz:"География Жерді, материктерді, мұхиттарды, климатты және табиғи ресурстарды зерттейді."
+},
+
+{
+keys:["информатика"],
 ru:"Информатика — наука об информации, компьютерах, программах и способах обработки данных.",
-kz:"Информатика — ақпарат, компьютерлер, бағдарламалар және деректерді өңдеу тәсілдері туралы ғылым."
+kz:"Информатика — ақпарат, компьютерлер, бағдарламалар және деректерді өңдеу туралы ғылым."
 },
+
 {
-keys:["искусственный интеллект","жасанды интеллект","что такое ии"],
-ru:"Искусственный интеллект — технология, которая позволяет компьютерам выполнять задачи, требующие интеллектуальной обработки информации.",
-kz:"Жасанды интеллект — компьютерлерге ақпаратты талдау және күрделі тапсырмаларды орындауға мүмкіндік беретін технология."
-},
-{
-keys:["химия","химия деген"],
+keys:["химия"],
 ru:"Химия изучает вещества, их состав, свойства и превращения.",
 kz:"Химия заттардың құрамын, қасиеттерін және өзгерістерін зерттейді."
+},
+
+{
+keys:["искусственный интеллект","что такое ии","жасанды интеллект"],
+ru:"Искусственный интеллект — технология, позволяющая компьютерам анализировать информацию, распознавать закономерности и выполнять интеллектуальные задачи.",
+kz:"Жасанды интеллект — ақпаратты талдауға және күрделі тапсырмаларды орындауға мүмкіндік беретін технология."
+},
+
+{
+keys:["казахстан","қазақстан"],
+ru:"Казахстан — государство в Центральной Азии. Его столица — Астана.",
+kz:"Қазақстан — Орталық Азиядағы мемлекет. Астанасы — Астана."
 }
+
 ];
 
+// ===================================
+// ОПРЕДЕЛЕНИЕ ЯЗЫКА
+// ===================================
 
-async function ask() {
-  const q = document.getElementById("question").value.trim();
-  const a = document.getElementById("answer");
+function isKazakh(text) {
+  return /[әіңғүұқөһ]/i.test(text);
+}
 
-  if (!q) {
-    a.textContent = "Напишите вопрос.";
-    return;
-  }
+// ===================================
+// ПОИСК В ГОТОВОЙ БАЗЕ
+// ===================================
 
-  a.textContent = "🤖 Қадам AI думает...";
+function findAnswer(question) {
 
-  try {
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: q
-      })
-    });
+  const text = question.toLowerCase();
 
-    const data = await response.json();
+  return knowledge.find(item =>
+    item.keys.some(key => text.includes(key))
+  );
+}
 
-    if (!response.ok) {
-      throw new Error(data.error || "Ошибка подключения");
+// ===================================
+// МАТЕМАТИКА
+// ===================================
+
+function solveMath(text) {
+
+  const equation = text.match(
+    /^(-?\d+(?:[.,]\d+)?)\s*x\s*([+-])\s*(\d+(?:[.,]\d+)?)\s*=\s*(-?\d+(?:[.,]\d+)?)$/
+  );
+
+  if (equation) {
+
+    const a = Number(equation[1].replace(",", "."));
+    const sign = equation[2];
+    const b = Number(equation[3].replace(",", "."));
+    const c = Number(equation[4].replace(",", "."));
+
+    if (a === 0) {
+      return "Коэффициент при x не должен быть равен нулю.";
     }
 
-    a.textContent = data.answer || "Нет ответа от AI.";
+    const signedB = sign === "+" ? b : -b;
+    const x = (c - signedB) / a;
 
-  } catch (error) {
-    a.textContent = "Ошибка: " + error.message;
-  }
-}
-  const text = q.toLowerCase();
- // Решение простых уравнений ax + b = c
-const equation = text.match(
-  /^(-?\d+(?:[.,]\d+)?)\s*x\s*([+-])\s*(\d+(?:[.,]\d+)?)\s*=\s*(-?\d+(?:[.,]\d+)?)$/
-);
+    return `🧠 Решение уравнения
 
-if (equation) {
-  const a1 = Number(equation[1].replace(",", "."));
-  const sign = equation[2];
-  const b = Number(equation[3].replace(",", "."));
-  const c = Number(equation[4].replace(",", "."));
+${a}x ${sign} ${b} = ${c}
 
-  if (a1 === 0) {
-    a.textContent = "Коэффициент при x не должен быть равен нулю.";
-    return;
-  }
+Шаг 1. Переносим число:
+${a}x = ${c - signedB}
 
-  const signedB = sign === "+" ? b : -b;
-  const x = (c - signedB) / a1;
-
-  a.textContent = `🧠 Решение уравнения
-
-${a1}x ${sign} ${b} = ${c}
-
-Шаг 1. Переносим число в правую часть.
-${a1}x = ${c} ${sign === "+" ? "-" : "+"} ${b}
-
-Шаг 2. Вычисляем.
-${a1}x = ${c - signedB}
-
-Шаг 3. Делим на ${a1}.
+Шаг 2. Делим на ${a}:
 x = ${x}
 
 ✅ Ответ: x = ${x}`;
+  }
 
-  return;
-} 
-  // Проверка математического примера
   const math = text.match(
     /^\s*(-?\d+(?:[.,]\d+)?)\s*([+\-*/×÷])\s*(-?\d+(?:[.,]\d+)?)\s*\??\s*$/
   );
 
   if (math) {
+
     const x = Number(math[1].replace(",", "."));
     const y = Number(math[3].replace(",", "."));
     const op = math[2];
@@ -213,52 +419,225 @@ x = ${x}
     if (op === "*" || op === "×") result = x * y;
 
     if (op === "/" || op === "÷") {
+
       if (y === 0) {
-        a.textContent = "На ноль делить нельзя!";
-        return;
+        return "На ноль делить нельзя!";
       }
+
       result = x / y;
     }
 
-  a.textContent = `🧮 Решение примера
+    return `🧮 Решение примера
 
 ${x} ${op} ${y} = ${result}
 
 📚 Объяснение:
 ${op === "+" ? "Складываем два числа." :
 op === "-" ? "Вычитаем второе число из первого." :
-(op === "*" || op === "×") ? "Умножаем первое число на второе." :
+(op === "*" || op === "×") ? "Умножаем числа." :
 "Делим первое число на второе."}
 
 ✅ Ответ: ${result}`;
+  }
+
+  return null;
+}
+
+// ===================================
+// ГЛАВНАЯ ФУНКЦИЯ AI
+// ===================================
+
+async function ask() {
+
+  const input = document.getElementById("question");
+  const answer = document.getElementById("answer");
+  const mode = document.getElementById("mode");
+
+  const q = input.value.trim();
+
+  if (!q) {
+    answer.textContent = "Напишите вопрос.";
     return;
   }
-const isKz = /[әіңғүұқөһ]/i.test(q);
 
-  const found = demo.find(item =>
-    item.keys.some(key => text.includes(key))
-  );
+  answer.textContent = "🤖 Қадам AI думает...";
+  mode.textContent = "● Обработка вопроса";
 
-  if (found) {
-    a.textContent = isKz ? found.kz : found.ru;
-  } else {
-    a.textContent = isKz
-      ? "Бұл сұрақ бойынша әзірге жауабым жоқ. Басқа сұрақ қойып көр!"
-      : "Пока я не знаю ответа на этот вопрос. Попробуйте спросить о математике, физике или истории!";
+  // Сначала математические вычисления
+
+  const mathAnswer = solveMath(q);
+
+  if (mathAnswer !== null) {
+    answer.textContent = mathAnswer;
+    mode.textContent = "● Математический помощник";
+    return;
   }
+
+  // Затем настоящий OpenAI
+
+  try {
+
+    const response = await fetch("/api/chat", {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        message: q
+      })
+
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Ошибка подключения");
+    }
+
+    if (!data.answer) {
+      throw new Error("Пустой ответ AI");
+    }
+
+    answer.textContent = data.answer;
+    mode.textContent = "● Настоящий AI подключён";
+
+  } catch (error) {
+
+    // Если API недоступен, ищем готовый ответ
+
+    const found = findAnswer(q);
+    const kz = isKazakh(q);
+
+    if (found) {
+
+      answer.textContent = kz ? found.kz : found.ru;
+
+      mode.textContent = "● Готовая база знаний";
+
+    } else {
+
+      answer.textContent = kz
+        ? "Қазір AI серверіне қосыла алмадым. Интернет пен сервердің жұмысын тексеріңіз."
+        : "Не удалось подключиться к AI. Проверьте интернет и сервер. Попробуйте ещё раз.";
+
+      mode.textContent = "● AI временно недоступен";
+    }
+
+  }
+
 }
 
-const qs=[
-{q:"Сколько будет 5 × 6?",a:["11","30","56"],correct:1},
-{q:"Как называется наука о природе?",a:["Физика","История","Литература"],correct:0},
-{q:"Қазақстанның астанасы қай қала?",a:["Алматы","Астана","Шымкент"],correct:1}
-];
-document.getElementById("questions").innerHTML=qs.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b><br>${q.a.map((v,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${v}</label><br>`).join("")}</div>`).join("");
-function checkQuiz(){
-let score=0;
-qs.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`);if(v&&Number(v.value)===q.correct)score++;});
-document.getElementById("result").textContent=`Твой результат: ${score} из ${qs.length}.`;
+// ===================================
+// БЫСТРЫЕ ВОПРОСЫ
+// ===================================
+
+function askPreset(question) {
+
+  document.getElementById("question").value = question;
+
+  ask();
 }
+
+// ===================================
+// ОЧИСТКА
+// ===================================
+
+function clearChat() {
+
+  document.getElementById("question").value = "";
+  document.getElementById("answer").textContent = "";
+  document.getElementById("mode").textContent =
+    "● Образовательный помощник готов";
+
+}
+
+// ===================================
+// ТЕСТИРОВАНИЕ
+// ===================================
+
+const qs = [
+
+{
+q:"Сколько будет 5 × 6?",
+a:["11","30","56"],
+correct:1
+},
+
+{
+q:"Как называется наука о живых организмах?",
+a:["Физика","Биология","История"],
+correct:1
+},
+
+{
+q:"Столица Казахстана?",
+a:["Алматы","Астана","Шымкент"],
+correct:1
+},
+
+{
+q:"Что изучает физика?",
+a:["Природные явления","Только растения","Историю"],
+correct:0
+},
+
+{
+q:"Сколько будет 100 / 4?",
+a:["20","25","40"],
+correct:1
+}
+
+];
+
+// Создание вопросов
+
+document.getElementById("questions").innerHTML =
+qs.map((q,i) => `
+
+<div class="question">
+
+<b>${i+1}. ${q.q}</b>
+
+${q.a.map((v,j) => `
+
+<label>
+<input type="radio" name="q${i}" value="${j}">
+${v}
+</label>
+
+`).join("")}
+
+</div>
+
+`).join("");
+
+// Проверка результатов
+
+function checkQuiz() {
+
+  let score = 0;
+
+  qs.forEach((q,i) => {
+
+    const selected = document.querySelector(
+      `input[name="q${i}"]:checked`
+    );
+
+    if (selected && Number(selected.value) === q.correct) {
+      score++;
+    }
+
+  });
+
+  document.getElementById("result").textContent =
+    `🏆 Твой результат: ${score} из ${qs.length}.`;
+
+}
+
 </script>
+
 </body>
 </html>
