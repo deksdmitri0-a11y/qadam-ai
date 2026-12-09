@@ -124,7 +124,8 @@ kz:"Химия заттардың құрамын, қасиеттерін жән�
 }
 ];
 
-function ask() {
+
+async function ask() {
   const q = document.getElementById("question").value.trim();
   const a = document.getElementById("answer");
 
@@ -133,6 +134,31 @@ function ask() {
     return;
   }
 
+  a.textContent = "🤖 Қадам AI думает...";
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: q
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Ошибка подключения");
+    }
+
+    a.textContent = data.answer || "Нет ответа от AI.";
+
+  } catch (error) {
+    a.textContent = "Ошибка: " + error.message;
+  }
+}
   const text = q.toLowerCase();
  // Решение простых уравнений ax + b = c
 const equation = text.match(
